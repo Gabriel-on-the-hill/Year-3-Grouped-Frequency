@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics — Mastery · Year 3 HL Maths</title>
+<style>
+:root{
+  --pitch-green:#14532D; --gold:#FAC415; --cream:#FAFAFA;
+  --navy:#0F172A; --bg:#F5F4EE; --card:#FFFFFF; --muted:#64748B;
+  --green-light:#E7F0EA; --gold-light:#FEF3C7; --border:#E5E7EB;
+  --teach-bg:#F0F7F3; --teach-accent:#0F3D22;
+  --ok:#15803D; --ok-bg:#DCFCE7; --bad:#DC2626; --bad-bg:#FEE2E2;
+  --blue:#1D4ED8; --orange:#B45309;
+}
+.math{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-style:italic;white-space:nowrap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+     background:var(--bg);color:var(--navy);line-height:1.55}
+header{background:var(--pitch-green);color:#fff;padding:1.3rem 1.5rem;border-bottom:5px solid var(--gold)}
+header h1{margin:0 0 .2rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+header p{margin:0;opacity:.85;font-size:.92rem}
+nav.topics{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);
+           padding:.55rem 1rem;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.04);
+           overflow-x:auto;white-space:nowrap}
+nav.topics a{display:inline-block;padding:.35rem .8rem;margin-right:.3rem;
+             color:var(--pitch-green);text-decoration:none;border-radius:6px;
+             font-weight:500;font-size:.86rem;border:1px solid transparent}
+nav.topics a:hover{background:var(--green-light)}
+nav.topics a.active{background:var(--pitch-green);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:1.3rem 1rem 4rem}
+section.topic{margin-top:2.2rem;scroll-margin-top:80px}
+section.topic > h2{color:var(--pitch-green);font-size:1.45rem;margin:0 0 .3rem;
+                   padding-bottom:.35rem;border-bottom:3px solid var(--gold);
+                   display:inline-block;padding-right:1rem}
+section.topic > p.intro{margin:.4rem 0 1.1rem;color:var(--muted);font-size:.95rem}
+
+.tcard{background:var(--teach-bg);border:1px solid #C5D8CB;border-left:5px solid var(--pitch-green);
+       border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem}
+.tcard h3{margin:0 0 .55rem;color:var(--teach-accent);font-size:1.04rem}
+.tcard p{margin:.45rem 0}
+.tcard ul, .tcard ol{margin:.4rem 0;padding-left:1.4rem}
+.tcard ul li, .tcard ol li{margin:.18rem 0}
+
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:10px;
+       padding:1rem 1.2rem;margin-bottom:1rem;border-left:5px solid var(--gold);
+       box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.qhead{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.55rem}
+.qtag{background:var(--pitch-green);color:#fff;font-size:.7rem;font-weight:600;
+      padding:.18rem .55rem;border-radius:4px;letter-spacing:.02em}
+.qtag.interactive{background:var(--blue)}
+.qtag.hl{background:var(--orange)}
+.qtitle{font-weight:600;color:var(--pitch-green);font-size:1rem;margin-left:auto}
+.qbody{font-size:.95rem}
+.qbody p{margin:.45rem 0}
+.qbody .pp{font-weight:600;color:var(--pitch-green)}
+
+.step{margin:.65rem 0;padding:.65rem .85rem;background:#FBFBF7;
+      border:1px solid #E8E4D2;border-radius:6px;transition:.3s}
+.step.locked{opacity:.35;pointer-events:none;background:#F5F4EE}
+.step.completed{background:#F0FAF3;border-color:#A7D8B6}
+.step .step-label{font-size:.76rem;font-weight:600;color:var(--pitch-green);
+                  text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
+.step p{margin:.3rem 0}
+
+.input-row{display:inline-flex;align-items:center;gap:.4rem;margin:.2rem .8rem .2rem 0}
+.input-row .lbl{font-size:.92rem}
+
+.ans-input{border:2px solid var(--border);padding:.3rem .5rem;border-radius:5px;
+           font-size:.92rem;width:88px;font-family:inherit;background:#fff;transition:.2s}
+.ans-input.wide{width:160px}
+.ans-input:focus{outline:none;border-color:var(--pitch-green)}
+.ans-input.correct{border-color:var(--ok);background:var(--ok-bg)}
+.ans-input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+
+.feedback{display:inline-block;font-size:1rem;font-weight:700;min-width:16px}
+.feedback.correct{color:var(--ok)} .feedback.wrong{color:var(--bad)}
+
+.check-btn{background:var(--pitch-green);color:#fff;border:none;padding:.38rem .85rem;
+           border-radius:6px;cursor:pointer;font-size:.84rem;font-weight:500;
+           margin-top:.5rem;font-family:inherit;transition:.15s}
+.check-btn:hover{background:#0F3D22}
+.check-btn.done{background:var(--ok)} .check-btn.done::before{content:'✓ '}
+
+.hint-btn{background:transparent;color:var(--muted);border:1px solid var(--border);
+          padding:.28rem .7rem;border-radius:6px;cursor:pointer;font-size:.78rem;
+          margin-left:.4rem;font-family:inherit}
+.hint-btn:hover{color:var(--pitch-green);border-color:var(--pitch-green)}
+.hint-content{display:none;font-size:.85rem;color:var(--muted);font-style:italic;
+              margin-top:.4rem;padding:.4rem .6rem;background:#fff;
+              border-left:3px solid #94A3B8;border-radius:3px}
+.hint-content.show{display:block}
+
+.mc-group{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0}
+.mc-option{background:#fff;border:2px solid var(--border);padding:.45rem .9rem;
+           border-radius:6px;cursor:pointer;font-size:.88rem;font-family:inherit;
+           transition:.2s;text-align:left}
+.mc-option:hover{border-color:var(--pitch-green);background:var(--green-light)}
+.mc-option.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.mc-option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);font-weight:600}
+.mc-option.disabled{pointer-events:none;opacity:.55}
+.mc-option.disabled.correct,.mc-option.disabled.wrong{opacity:1}
+.mc-feedback{margin-top:.4rem;font-size:.86rem;font-weight:500;min-height:1.1em}
+.mc-feedback.correct{color:var(--ok)} .mc-feedback.wrong{color:var(--bad)}
+
+table.gtable{border-collapse:collapse;margin:.65rem 0;font-size:.88rem}
+table.gtable th, table.gtable td{border:1px solid #B5C5BB;padding:.35rem .65rem;text-align:center}
+table.gtable th{background:var(--pitch-green);color:#fff;font-weight:600}
+table.gtable td.label{background:var(--green-light);font-weight:600;text-align:left}
+table.gtable td .ans-input{width:72px;padding:.2rem .4rem;font-size:.85rem}
+table.gtable td.totals{background:var(--gold-light);font-weight:600}
+
+table.sl{border-collapse:collapse;font-family:'Courier New', monospace;margin:.5rem 0;font-size:.93rem}
+table.sl th, table.sl td{border:1px solid #B5C5BB;padding:.28rem .5rem;text-align:left;min-width:22px}
+table.sl th{background:var(--green-light);color:var(--pitch-green);text-align:center}
+table.sl td.stem{background:#FFF7E0;text-align:center;font-weight:700;min-width:34px}
+table.sl .leaves{letter-spacing:.25em}
+
+.keyfact{background:var(--gold-light);border-left:4px solid var(--gold);
+         padding:.5rem .8rem;margin:.55rem 0;border-radius:4px;font-size:.92rem}
+.keyfact strong{color:#7C5E11}
+.note{background:#FEF7E0;border-left:3px solid #D97706;padding:.45rem .7rem;
+      margin:.5rem 0;font-size:.87rem;color:#7C2D12;border-radius:4px}
+
+.figure{margin:.85rem 0;padding:.7rem;background:#FAFAF7;border:1px dashed #D4D4C8;
+        border-radius:6px;text-align:center}
+.figure svg{max-width:100%;height:auto}
+.figure .caption{font-size:.8rem;color:var(--muted);margin-top:.3rem;font-style:italic}
+
+.overall-progress{background:#fff;border:1px solid var(--border);border-radius:10px;
+                  padding:.85rem 1rem;margin-bottom:1.2rem;
+                  display:flex;align-items:center;justify-content:space-between;
+                  flex-wrap:wrap;gap:.7rem}
+.op-counts{display:flex;gap:1rem;flex-wrap:wrap}
+.op-stat{text-align:center}
+.op-stat .num{font-size:1.45rem;font-weight:700;line-height:1}
+.op-stat .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.op-stat.done .num{color:var(--ok)} .op-stat.total .num{color:var(--navy)}
+.op-stat.pct .num{color:var(--pitch-green)}
+.btn-export{background:var(--pitch-green);color:#fff;border:none;padding:.4rem .85rem;
+            border-radius:6px;cursor:pointer;font-size:.83rem;font-weight:500;font-family:inherit}
+.btn-export:hover{background:#0F3D22}
+.btn-reset-all{background:#fff;color:var(--muted);border:1px solid var(--border);
+               padding:.4rem .85rem;border-radius:6px;cursor:pointer;font-size:.83rem;font-family:inherit}
+.btn-reset-all:hover{color:var(--bad);border-color:var(--bad)}
+
+footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem;
+       border-top:1px solid var(--border);margin-top:3rem}
+.legend{font-size:.86rem;color:var(--muted);margin:.5rem 0 1rem}
+.legend strong{color:var(--pitch-green)}
+
+.compare-table{display:grid;grid-template-columns:1fr 2fr 2fr;gap:1px;
+               background:#B5C5BB;border:1px solid #B5C5BB;border-radius:4px;
+               overflow:hidden;font-size:.87rem;margin:.6rem 0}
+.compare-table > div{background:#FFF;padding:.45rem .6rem}
+.compare-table .ct-head{background:var(--pitch-green);color:#fff;font-weight:600;text-align:center}
+.compare-table .ct-row-head{background:var(--gold-light);color:#7C5E11;font-weight:600;text-align:center}
+
+@media (max-width:640px){
+  main{padding:1rem .75rem 3rem}
+  .qcard, .tcard{padding:.85rem .85rem}
+  .qtitle{margin-left:0;width:100%;font-size:.93rem}
+  header h1{font-size:1.25rem}
+  table.gtable{font-size:.8rem}
+  table.gtable th, table.gtable td{padding:.25rem .35rem}
+  table.gtable td .ans-input{width:58px;font-size:.8rem}
+  .compare-table{grid-template-columns:1fr;font-size:.84rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Statistics — Mastery</h1>
+  <p>Year 3 JC HL Mathematics · Built to score 100% on any JC HL statistics question</p>
+</header>
+
+<nav class="topics" id="topnav">
+  <a href="#data" class="navlink">1 · Data &amp; Samples</a>
+  <a href="#collect" class="navlink">2 · Collection</a>
+  <a href="#cat" class="navlink">3 · Bar/Pie/Line</a>
+  <a href="#sl" class="navlink">4 · Stem-Leaf</a>
+  <a href="#grouped" class="navlink">5 · Grouped + Histograms</a>
+  <a href="#mean" class="navlink">6 · Mean</a>
+  <a href="#modemed" class="navlink">7 · Mode/Median Class</a>
+  <a href="#choose" class="navlink">8 · Which Average</a>
+  <a href="#misuses" class="navlink">9 · Misuses</a>
+  <a href="#practice" class="navlink">10 · Practice</a>
+</nav>
+
+<main>
+
+  <p class="legend">
+    <strong>How to use:</strong> Sections build on each other — work through in order. Type your answers into the boxes; press
+    <em>Check</em> or hit Enter. Green = correct, red = retry. Multi-step questions unlock the next step only after the
+    current one is right. Progress saves automatically — use <em>Export</em> to download a progress summary.
+  </p>
+
+  <div class="overall-progress">
+    <div class="op-counts">
+      <div class="op-stat done"><div class="num" id="op-done">0</div><div class="lbl">Steps done</div></div>
+      <div class="op-stat total"><div class="num" id="op-total">0</div><div class="lbl">Total</div></div>
+      <div class="op-stat pct"><div class="num" id="op-pct">0%</div><div class="lbl">Mastery</div></div>
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <button class="btn-export" id="btn-export">Export progress</button>
+      <button class="btn-reset-all" id="btn-reset-all">Reset all</button>
+    </div>
+  </div>
+
+  <!-- ====================== 1. DATA & SAMPLES ====================== -->
+  <section class="topic" id="data">
+  <h2>1 &middot; Data &amp; Samples</h2>
+  <p class="intro">The vocabulary that every stats question expects you to know.</p>
+
+  <div class="tcard">
+    <h3>Two kinds of data</h3>
+    <ul>
+      <li><strong>Categorical data</strong> — cannot be answered with a number. E.g. <em>"What is your favourite band?"</em></li>
+      <li><strong>Numerical data</strong> — can be answered with a number. E.g. <em>"How many houses were built in Ireland in 2024?"</em></li>
+    </ul>
+    <p>Numerical data splits further into:</p>
+    <ul>
+      <li><strong>Discrete</strong> — whole-number counts (e.g. number of broken eggs in a box).</li>
+      <li><strong>Continuous</strong> — measurements that can take any value in a range (e.g. height, time, mass).</li>
+    </ul>
+  </div>
+
+  <div class="tcard">
+    <h3>Population vs sample</h3>
+    <ul>
+      <li><strong>Population</strong> — the entire group being studied.</li>
+      <li><strong>Sample</strong> — a smaller group selected from the population for practical reasons.</li>
+      <li><strong>Representative (unbiased) sample</strong> — typical of the population.</li>
+      <li><strong>Biased sample</strong> — not typical (e.g. only 19-year-olds chosen to represent "all teenagers").</li>
+      <li><strong>Random sample</strong> — every member of the population has an equal chance of being selected.</li>
+    </ul>
+    <div class="keyfact">
+      <strong>The exam line you must remember:</strong> "A sample is biased if it is not representative of the population.
+      A random sample is one where every member of the population has an equal chance of being chosen."
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="1-1">
+    <div class="qhead">
+      <span class="qtag interactive">Classify</span>
+      <span class="qtitle">Categorical, discrete or continuous?</span>
+    </div>
+    <div class="qbody">
+      <div class="step">
+        <div class="step-label">Q1.1a — Favourite premier-league team</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Categorical</button>
+          <button class="mc-option" data-correct="false">Discrete numerical</button>
+          <button class="mc-option" data-correct="false">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q1.1b — Number of goals scored in a match</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Categorical</button>
+          <button class="mc-option" data-correct="true">Discrete numerical</button>
+          <button class="mc-option" data-correct="false">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q1.1c — Time taken to run 100 m</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Categorical</button>
+          <button class="mc-option" data-correct="false">Discrete numerical</button>
+          <button class="mc-option" data-correct="true">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q1.1d — Eye colour</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Categorical</button>
+          <button class="mc-option" data-correct="false">Discrete numerical</button>
+          <button class="mc-option" data-correct="false">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q1.1e — Height of trees in a forest</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Categorical</button>
+          <button class="mc-option" data-correct="false">Discrete numerical</button>
+          <button class="mc-option" data-correct="true">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="1-2">
+    <div class="qhead">
+      <span class="qtag interactive">Spot the Bias</span>
+      <span class="qtitle">John's smartwatch survey</span>
+    </div>
+    <div class="qbody">
+      <p>John wants to estimate the percentage of students in his school who use a smartwatch. He surveys
+      50 students chosen at random — but only from First Year. Ciara says his sample is biased.</p>
+
+      <div class="step">
+        <div class="step-label">Q1.2a — What is the population?</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">All First Year students in his school</button>
+          <button class="mc-option" data-correct="true">All students in his school</button>
+          <button class="mc-option" data-correct="false">All students in Ireland</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q1.2b — Is the sample biased?</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Yes — only First Year students were sampled, so other year groups are missing</button>
+          <button class="mc-option" data-correct="false">No — the 50 were chosen at random</button>
+        </div>
+        <div class="mc-feedback">"Random within First Year" is not the same as "random across the whole school." Smartwatch ownership likely differs by age group.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 2. COLLECTION METHODS ====================== -->
+  <section class="topic" id="collect">
+  <h2>2 &middot; Data Collection Methods</h2>
+  <p class="intro">Survey vs observational study vs experiment.</p>
+
+  <div class="tcard">
+    <h3>Three ways to collect data</h3>
+    <ul>
+      <li><strong>Survey</strong> — ask questions (face-to-face interview, telephone, online questionnaire). Most common.</li>
+      <li><strong>Observational study</strong> — record what is happening <em>without intervening</em>. E.g. a case-control study comparing people who have a disease with people who don't.</li>
+      <li><strong>Experiment</strong> — the researcher <em>deliberately intervenes</em> and imposes a treatment. E.g. a randomised controlled trial of a new medicine where some patients receive the drug and others a placebo.</li>
+    </ul>
+  </div>
+
+  <div class="tcard">
+    <h3>Trade-offs by survey type</h3>
+    <div class="compare-table">
+      <div class="ct-head">Survey type</div><div class="ct-head">Advantages</div><div class="ct-head">Disadvantages</div>
+
+      <div class="ct-row-head">Face-to-face</div>
+      <div>Questions can be explained to interviewee.</div>
+      <div>Specific location; can't easily sample a large population; expensive &amp; slow.</div>
+
+      <div class="ct-row-head">Telephone</div>
+      <div>Can sample the wider adult population; questions can be explained.</div>
+      <div>More expensive than online; people may not answer or may refuse.</div>
+
+      <div class="ct-row-head">Online questionnaire</div>
+      <div>Low cost; honest answers (anonymity).</div>
+      <div>Only reaches people who go online and complete surveys — not representative.</div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="2-1">
+    <div class="qhead">
+      <span class="qtag interactive">Identify</span>
+      <span class="qtitle">Jannik's three methods</span>
+    </div>
+    <div class="qbody">
+      <p>Jannik wants to investigate factors that help students do well in maths tests. For each
+      method, identify if it is a <strong>survey</strong>, <strong>observational study</strong>, or <strong>experiment</strong>.</p>
+
+      <div class="step">
+        <div class="step-label">Q2.1a — Method 1</div>
+        <p>Jannik divides classmates into two groups based on their <em>past</em> maths test score (≥80% vs &lt;80%), then compares the % of girls in each group. He does not intervene.</p>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Survey</button>
+          <button class="mc-option" data-correct="true">Observational study</button>
+          <button class="mc-option" data-correct="false">Experiment</button>
+        </div>
+        <div class="mc-feedback">He's grouping by an existing characteristic and observing — no intervention.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q2.1b — Method 2</div>
+        <p>He gives classmates a written questionnaire asking what factors they think help students do well.</p>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Survey</button>
+          <button class="mc-option" data-correct="false">Observational study</button>
+          <button class="mc-option" data-correct="false">Experiment</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q2.1c — Method 3</div>
+        <p>He divides classmates into two groups and has them sit the same maths test — one group in a quiet room, the other in a room with lots of interruptions. He then compares scores.</p>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Survey</button>
+          <button class="mc-option" data-correct="false">Observational study</button>
+          <button class="mc-option" data-correct="true">Experiment</button>
+        </div>
+        <div class="mc-feedback">He's deliberately imposing different conditions (quiet vs noisy) — that's an experiment.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 3. CATEGORICAL DISPLAYS ====================== -->
+  <section class="topic" id="cat">
+  <h2>3 &middot; Bar Charts, Pie Charts &amp; Line Plots</h2>
+  <p class="intro">Displays for categorical data.</p>
+
+  <div class="tcard">
+    <h3>Three displays at a glance</h3>
+    <ul>
+      <li><strong>Bar chart</strong> — bars of equal width, one per category, separated by gaps. Heights show frequencies.</li>
+      <li><strong>Pie chart</strong> — circle split into sectors. Each sector's angle = <span class="math">(frequency ÷ total) × 360°</span>.</li>
+      <li><strong>Line plot (dot plot)</strong> — each occurrence is marked above a category with a dot or X.</li>
+    </ul>
+    <div class="keyfact">
+      <strong>Pie chart angle formula:</strong> for a category with frequency <span class="math">f</span> out of total <span class="math">N</span>:
+      <span class="math">angle = (f ÷ N) × 360°</span>. The angles in a pie chart always sum to <strong>360°</strong>.
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="3-1">
+    <div class="qhead">
+      <span class="qtag interactive">Build It</span>
+      <span class="qtitle">Pie chart — Jessica's last 24 hours</span>
+    </div>
+    <div class="qbody">
+      <table class="gtable">
+        <tr><th>Activity</th><th>Sleeping</th><th>Eating</th><th>Sport</th><th>Social media</th><th>With friends</th></tr>
+        <tr><th>Hours</th><td>9</td><td>1</td><td>4</td><td>3</td><td>7</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Check the total</div>
+        <p>Type the sum (must equal 24 for a 24-hour day):</p>
+        <div class="input-row">
+          <input type="number" class="ans-input" data-answer="24" data-tol="0"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — Compute the angle for each activity (whole degrees)</div>
+        <p>Use angle <span class="math">= (hours ÷ 24) × 360°</span>.</p>
+        <table class="gtable">
+          <tr><th>Activity</th><th>Sleeping</th><th>Eating</th><th>Sport</th><th>Social media</th><th>With friends</th></tr>
+          <tr><th>Angle (°)</th>
+            <td><input type="number" class="ans-input" data-answer="135" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="15" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="60" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="45" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="105" data-tol="0"/></td>
+          </tr>
+        </table>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Verify your angles sum to 360°</div>
+        <div class="input-row"><span class="lbl">Sum =</span>
+          <input type="number" class="ans-input" data-answer="360" data-tol="0"/><span class="lbl">°</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 4 — What % of her time was spent sleeping?</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="37.5" data-tol="0.1"/>
+          <span class="lbl">%</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">9/24 × 100 = 37.5%</span>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="3-2">
+    <div class="qhead">
+      <span class="qtag interactive">Reverse it</span>
+      <span class="qtitle">Pie chart — Clara's diet survey (from angle to frequency)</span>
+    </div>
+    <div class="qbody">
+      <p>Clara surveyed students about how healthy they consider their diet. She drew a pie chart;
+      the table below shows partial results. Note: <strong>90° represents 150 students</strong>.</p>
+      <table class="gtable">
+        <tr><th>Category</th><th>Very healthy</th><th>Fairly healthy</th><th>Not very healthy</th><th>Very unhealthy</th></tr>
+        <tr><th>Students</th>
+          <td>?</td>
+          <td>150</td>
+          <td>170</td>
+          <td>?</td>
+        </tr>
+        <tr><th>Angle</th><td>96°</td><td>90°</td><td>102°</td><td>?</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Total students (90° = 150 students)</div>
+        <p>If 90° corresponds to 150 students, what does 360° correspond to?</p>
+        <div class="input-row">
+          <input type="number" class="ans-input" data-answer="600" data-tol="0"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">90° = 150, so 1° = <span class="math">150 ÷ 90 = 5/3</span> students. 360° = <span class="math">5/3 × 360 = 600</span> students.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — Number of students in "Very healthy" (96°)</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="160" data-tol="0"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Angle for "Very unhealthy"</div>
+        <div class="input-row">
+          <input type="number" class="ans-input" data-answer="72" data-tol="0"/>
+          <span class="lbl">°</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">360 − 96 − 90 − 102 = 72°</span>.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 4 — Probability a random student ticked "Very healthy" or "Fairly healthy" (fraction in lowest terms)</div>
+        <div class="input-row">
+          <input type="text" class="ans-input wide" data-type="text" data-answer="31/60"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">(160 + 150)/600 = 310/600 = 31/60</span>.</div>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+  <!-- ====================== 4. STEM-AND-LEAF ====================== -->
+  <section class="topic" id="sl">
+  <h2>4 &middot; Stem-and-Leaf Plots</h2>
+  <p class="intro">A display for numerical data that keeps the actual values visible.</p>
+
+  <div class="tcard">
+    <h3>Reading a stem-and-leaf</h3>
+    <p>Each value splits into a <strong>stem</strong> (left digits) and a <strong>leaf</strong> (rightmost digit).
+    A <strong>key</strong> tells you how to read it — e.g. "3|2 = 32 copies."</p>
+    <p>Leaves must be <strong>ordered ascending</strong> on each row and <strong>evenly spaced</strong> (use grid paper).</p>
+    <div class="keyfact"><strong>Never forget the key.</strong> Without it, "3|2" is ambiguous (could be 32, 3.2, or 320). No key = lost marks.</div>
+  </div>
+
+  <div class="qcard interactive" data-qid="4-1">
+    <div class="qhead">
+      <span class="qtag interactive">Read &amp; compute</span>
+      <span class="qtitle">Newry News — copies sold per week</span>
+    </div>
+    <div class="qbody">
+      <p>Number of copies sold each week over 17 weeks. The value of the leaf for one week is <span class="math">p ∈ ℕ, 1 ≤ p &lt; 10</span>. Key: <em>3|2 = 32 copies</em>.</p>
+      <table class="sl">
+        <tr><th>Stem</th><th colspan="6" style="text-align:left">Leaf</th></tr>
+        <tr><td class="stem">0</td><td class="leaves" colspan="6">8</td></tr>
+        <tr><td class="stem">1</td><td class="leaves" colspan="6">6 6 7 9 9 9</td></tr>
+        <tr><td class="stem">2</td><td class="leaves" colspan="6">0 1 5 6 8</td></tr>
+        <tr><td class="stem">3</td><td class="leaves" colspan="6">2 4</td></tr>
+        <tr><td class="stem">4</td><td class="leaves" colspan="6">1 3 <em>p</em></td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Q4.1a — Range = 39. Find <span class="math">p</span>.</div>
+        <p>The smallest value is 8 (=stem 0, leaf 8). If range = max − min = 39, max = 47.</p>
+        <div class="input-row"><span class="lbl"><span class="math">p</span> =</span>
+          <input type="number" class="ans-input" data-answer="7" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.1b — Mode</div>
+        <p>Which value appears most often in the data?</p>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="19" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Leaf 9 appears three times in stem 1 → values 19, 19, 19.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.1c — Median (17 values)</div>
+        <p>For <span class="math">N = 17</span>, median is the <span class="math">(17 + 1) ÷ 2 = 9</span>th value. Count ascending.</p>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="21" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Ordered values: 8, 16, 16, 17, 19, 19, 19, 20, <strong>21</strong>, 25, 26, 28, 32, 34, 41, 43, 47. The 9th is 21.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.1d — Mean (1 d.p.)</div>
+        <p>The sum of all 17 values is 431.</p>
+        <div class="input-row"><span class="lbl">Mean =</span>
+          <input type="number" step="0.01" class="ans-input" data-answer="25.4" data-tol="0.1"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <h3>Back-to-back stem-and-leaf (HL only)</h3>
+    <p>To compare <strong>two datasets</strong>, put leaves on either side of a shared stem.
+    <strong>Left side: leaves ascend right-to-left</strong> (outward from the stem).
+    <strong>Right side: leaves ascend left-to-right</strong>.</p>
+  </div>
+
+  <div class="qcard interactive" data-qid="4-2">
+    <div class="qhead">
+      <span class="qtag hl">HL · Compare</span>
+      <span class="qtitle">Physics test — 31 girls vs 29 boys</span>
+    </div>
+    <div class="qbody">
+      <p>Marks out of 100. Keys: left "2|6 = 62"; right "3|5 = 35".</p>
+      <table class="sl">
+        <tr><th colspan="5" style="text-align:right">Leaf (Girls)</th><th>Stem</th><th colspan="6" style="text-align:left">Leaf (Boys)</th></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">6</td><td class="stem">0</td><td class="leaves" colspan="6"></td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">9 7 2</td><td class="stem">1</td><td class="leaves" colspan="6">3 4 5</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right"></td><td class="stem">2</td><td class="leaves" colspan="6">9</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">6 6 3</td><td class="stem">3</td><td class="leaves" colspan="6">5 7</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">8 6 6 6 4 2 2</td><td class="stem">4</td><td class="leaves" colspan="6">3 4 4 9</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">9 8 6 4</td><td class="stem">5</td><td class="leaves" colspan="6">2 2 3 5 7 7</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">8 2</td><td class="stem">6</td><td class="leaves" colspan="6">1 2 5 8 8 9</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">9 6 5 4</td><td class="stem">7</td><td class="leaves" colspan="6">3 4 5 9</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">5 2 0</td><td class="stem">8</td><td class="leaves" colspan="6">4 7</td></tr>
+        <tr><td colspan="5" class="leaves" style="text-align:right">9 8 4 3</td><td class="stem">9</td><td class="leaves" colspan="6">1</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Q4.2a — Girls who scored more than 80</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="6" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.2b — Boys who scored more than 80</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="3" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.2c — If pass = 50, did more boys or more girls pass?</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Boys (19 passed) vs girls (17 passed)</button>
+          <button class="mc-option" data-correct="false">Girls (19 passed) vs boys (17 passed)</button>
+          <button class="mc-option" data-correct="false">Equal numbers passed</button>
+        </div>
+        <div class="mc-feedback">Boys ≥ 50: 6 (in 5-row) + 6 (6) + 4 (7) + 2 (8) + 1 (9) = 19. Girls ≥ 50: 4 + 2 + 4 + 3 + 4 = 17.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Q4.2d — % of whole group scoring between 40 and 70 (1 d.p.)</div>
+        <p>Both sides combined. Total students = 60.</p>
+        <div class="input-row"><input type="number" step="0.1" class="ans-input" data-answer="48.3" data-tol="0.5"/><span class="lbl">%</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Girls 40-70: 7 (in 4) + 4 (5) + 2 (6) = 13. Boys 40-70: 4 (4) + 6 (5) + 6 (6) = 16. Total: 29. <span class="math">29/60 × 100 ≈ 48.3%</span>.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 5. GROUPED FREQUENCY + HISTOGRAMS ====================== -->
+  <section class="topic" id="grouped">
+  <h2>5 &middot; Grouped Frequency Distributions &amp; Histograms</h2>
+  <p class="intro">When the dataset is large or continuous, we group it into class intervals.</p>
+
+  <div class="tcard">
+    <h3>What grouped frequency means</h3>
+    <p>A <strong>grouped frequency distribution</strong> lists class intervals and the frequency of each.
+    We group when the dataset is large or the data is continuous (heights, times, weights).</p>
+    <table class="gtable">
+      <tr><th>Age (years)</th><td>0–20</td><td>20–30</td><td>30–50</td><td>50–80</td></tr>
+      <tr><th>Frequency</th><td>24</td><td>16</td><td>41</td><td>15</td></tr>
+    </table>
+    <div class="keyfact">
+      <strong>Notation rule:</strong> "0–20" means <span class="math">0 ≤ x &lt; 20</span>. The lower bound is included, the upper bound is not.
+      A person aged exactly 20 belongs to the next interval (20–30).
+    </div>
+  </div>
+
+  <div class="tcard">
+    <h3>Mid-Interval Value (M.I.V.)</h3>
+    <p>Once data is grouped we lose individual values. The fairest single value per class is the
+    <strong>midpoint</strong>:</p>
+    <p style="text-align:center;font-size:1.1rem"><span class="math">M.I.V. = (lower + upper) ÷ 2</span></p>
+    <p>Consecutive midpoints rise by the class width — a useful check.</p>
+  </div>
+
+  <div class="tcard">
+    <h3>Histograms — the visual for grouped numerical data</h3>
+    <ul>
+      <li><strong>Bar chart</strong> — categorical → gaps between bars.</li>
+      <li><strong>Histogram</strong> — grouped numerical continuous → <strong>no gaps</strong>.</li>
+    </ul>
+    <div class="figure">
+      <svg viewBox="0 0 700 240" width="660">
+        <g transform="translate(0,0)">
+          <text x="100" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#14532D">Bar Chart (categorical)</text>
+          <line x1="30" y1="210" x2="330" y2="210" stroke="#0F172A"/>
+          <line x1="30" y1="210" x2="30" y2="40" stroke="#0F172A"/>
+          <rect x="50" y="100" width="40" height="110" fill="#FAC415" stroke="#14532D"/>
+          <rect x="110" y="70" width="40" height="140" fill="#FAC415" stroke="#14532D"/>
+          <rect x="170" y="130" width="40" height="80" fill="#FAC415" stroke="#14532D"/>
+          <rect x="230" y="90" width="40" height="120" fill="#FAC415" stroke="#14532D"/>
+          <g font-size="10" fill="#475569" text-anchor="middle">
+            <text x="70" y="225">Football</text><text x="130" y="225">Hurling</text>
+            <text x="190" y="225">Rugby</text><text x="250" y="225">Other</text>
+          </g>
+        </g>
+        <g transform="translate(360,0)">
+          <text x="120" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#14532D">Histogram (continuous)</text>
+          <line x1="30" y1="210" x2="330" y2="210" stroke="#0F172A"/>
+          <line x1="30" y1="210" x2="30" y2="40" stroke="#0F172A"/>
+          <rect x="30" y="120" width="55" height="90" fill="#FAC415" stroke="#14532D"/>
+          <rect x="85" y="80" width="55" height="130" fill="#FAC415" stroke="#14532D"/>
+          <rect x="140" y="100" width="55" height="110" fill="#FAC415" stroke="#14532D"/>
+          <rect x="195" y="150" width="55" height="60" fill="#FAC415" stroke="#14532D"/>
+          <rect x="250" y="180" width="55" height="30" fill="#FAC415" stroke="#14532D"/>
+          <g font-size="10" fill="#475569" text-anchor="middle">
+            <text x="30" y="225">0</text><text x="85" y="225">2</text><text x="140" y="225">4</text>
+            <text x="195" y="225">6</text><text x="250" y="225">8</text><text x="305" y="225">10</text>
+          </g>
+          <text x="167" y="240" text-anchor="middle" font-size="10" fill="#14532D">Bars touch — no gaps</text>
+        </g>
+      </svg>
+    </div>
+    <p><strong>Drawing checklist:</strong> label both axes (with units); add a title; equal bar widths; bars touch; y-axis starts at 0.</p>
+  </div>
+
+  <div class="qcard interactive" data-qid="5-2">
+    <div class="qhead">
+      <span class="qtag interactive">Identify</span>
+      <span class="qtitle">Bar chart or histogram?</span>
+    </div>
+    <div class="qbody">
+      <div class="step">
+        <div class="step-label">Q5.2a — Favourite mode of transport to school</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Bar chart</button>
+          <button class="mc-option" data-correct="false">Histogram</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q5.2b — Heights of 60 students grouped into 5 cm intervals</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Bar chart</button>
+          <button class="mc-option" data-correct="true">Histogram</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q5.2c — Number of new cars sold each month for one year</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Bar chart</button>
+          <button class="mc-option" data-correct="false">Histogram</button>
+        </div>
+        <div class="mc-feedback">Months are 12 discrete categories — bar chart.</div>
+      </div>
+      <div class="step">
+        <div class="step-label">Q5.2d — Times of 30 students completing a task, grouped in 1-min intervals</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Bar chart</button>
+          <button class="mc-option" data-correct="true">Histogram</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="5-3">
+    <div class="qhead">
+      <span class="qtag interactive">Read it</span>
+      <span class="qtitle">Task-completion histogram</span>
+    </div>
+    <div class="qbody">
+      <p>"0–1" includes 0 minutes but does not include 1 minute, etc.</p>
+      <div class="figure">
+        <svg viewBox="0 0 380 240" width="340">
+          <line x1="50" y1="200" x2="350" y2="200" stroke="#0F172A"/>
+          <line x1="50" y1="200" x2="50" y2="20" stroke="#0F172A"/>
+          <g font-size="10" fill="#475569">
+            <text x="42" y="204" text-anchor="end">0</text>
+            <text x="42" y="170" text-anchor="end">1</text>
+            <text x="42" y="140" text-anchor="end">2</text>
+            <text x="42" y="110" text-anchor="end">3</text>
+            <text x="42" y="80" text-anchor="end">4</text>
+            <text x="42" y="50" text-anchor="end">5</text>
+          </g>
+          <rect x="50" y="80" width="60" height="120" fill="#FAC415" stroke="#14532D"/>
+          <rect x="110" y="50" width="60" height="150" fill="#FAC415" stroke="#14532D"/>
+          <rect x="170" y="110" width="60" height="90" fill="#FAC415" stroke="#14532D"/>
+          <rect x="230" y="80" width="60" height="120" fill="#FAC415" stroke="#14532D"/>
+          <rect x="290" y="140" width="60" height="60" fill="#FAC415" stroke="#14532D"/>
+          <g font-size="10" fill="#0F172A" text-anchor="middle">
+            <text x="50" y="216">0</text><text x="110" y="216">1</text><text x="170" y="216">2</text>
+            <text x="230" y="216">3</text><text x="290" y="216">4</text><text x="350" y="216">5</text>
+          </g>
+          <text x="200" y="232" text-anchor="middle" font-size="11" font-weight="600">Time (minutes)</text>
+        </svg>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Fill in the frequency table</div>
+        <table class="gtable">
+          <tr><th>Time (min)</th><td>0–1</td><td>1–2</td><td>2–3</td><td>3–4</td><td>4–5</td></tr>
+          <tr><th><span class="math">f</span></th>
+            <td><input type="number" class="ans-input" data-answer="4" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="5" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="3" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="4" data-tol="0"/></td>
+            <td><input type="number" class="ans-input" data-answer="2" data-tol="0"/></td>
+          </tr>
+        </table>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — How many completed in less than 2 minutes?</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="9" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Estimate the mean (1 d.p.)</div>
+        <p>MIVs: 0.5, 1.5, 2.5, 3.5, 4.5.</p>
+        <div class="input-row"><span class="lbl">Mean =</span>
+          <input type="number" step="0.1" class="ans-input" data-answer="2.2" data-tol="0.1"/>
+          <span class="lbl">min</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 6. ESTIMATED MEAN ====================== -->
+  <section class="topic" id="mean">
+  <h2>6 &middot; Estimated Mean</h2>
+  <p class="intro">The flagship calculation for grouped data.</p>
+
+  <div class="tcard">
+    <h3>Formula and reasoning</h3>
+    <p style="text-align:center;font-size:1.1rem"><span class="math">x̄ = Σfx ÷ Σf</span> where <span class="math">x</span> = M.I.V.</p>
+    <p>Why "estimated"? We assume every value in a class equals the midpoint — best guess, not the truth.</p>
+    <div class="keyfact">
+      <strong>Exam method:</strong> Always lay it out as a 4-column table (Class | <span class="math">f</span> | <span class="math">x</span> | <span class="math">fx</span>), with row totals
+      for <span class="math">Σf</span> and <span class="math">Σfx</span>. Method marks live there.
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="6-1">
+    <div class="qhead">
+      <span class="qtag interactive">Build it · step-by-step</span>
+      <span class="qtitle">Resting pulse of 82 adults</span>
+    </div>
+    <div class="qbody">
+      <table class="gtable">
+        <tr><th>Pulse</th><td>60–70</td><td>70–80</td><td>80–90</td><td>90–100</td><td>100–110</td><td>110–120</td></tr>
+        <tr><th><span class="math">f</span></th><td>5</td><td>8</td><td>22</td><td>29</td><td>13</td><td>5</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Compute <span class="math">fx</span> for each class (use MIVs 65, 75, 85, 95, 105, 115)</div>
+        <table class="gtable">
+          <tr><th>Class</th><th><span class="math">f</span></th><th><span class="math">x</span></th><th><span class="math">fx</span></th></tr>
+          <tr><td class="label">60–70</td><td>5</td><td>65</td>
+              <td><input type="number" class="ans-input" data-answer="325" data-tol="0"/></td></tr>
+          <tr><td class="label">70–80</td><td>8</td><td>75</td>
+              <td><input type="number" class="ans-input" data-answer="600" data-tol="0"/></td></tr>
+          <tr><td class="label">80–90</td><td>22</td><td>85</td>
+              <td><input type="number" class="ans-input" data-answer="1870" data-tol="0"/></td></tr>
+          <tr><td class="label">90–100</td><td>29</td><td>95</td>
+              <td><input type="number" class="ans-input" data-answer="2755" data-tol="0"/></td></tr>
+          <tr><td class="label">100–110</td><td>13</td><td>105</td>
+              <td><input type="number" class="ans-input" data-answer="1365" data-tol="0"/></td></tr>
+          <tr><td class="label">110–120</td><td>5</td><td>115</td>
+              <td><input type="number" class="ans-input" data-answer="575" data-tol="0"/></td></tr>
+        </table>
+        <button class="check-btn">Check step 1</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — Totals</div>
+        <div class="input-row"><span class="lbl"><span class="math">Σf</span> =</span>
+          <input type="number" class="ans-input" data-answer="82" data-tol="0"/><span class="feedback"></span></div>
+        <div class="input-row"><span class="lbl"><span class="math">Σfx</span> =</span>
+          <input type="number" class="ans-input" data-answer="7490" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check step 2</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Estimated mean (1 d.p.)</div>
+        <div class="input-row"><span class="lbl"><span class="math">x̄</span> =</span>
+          <input type="number" step="0.01" class="ans-input" data-answer="91.3" data-tol="0.1"/>
+          <span class="lbl">bpm</span><span class="feedback"></span></div>
+        <button class="check-btn">Check final answer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="6-3">
+    <div class="qhead">
+      <span class="qtag hl">HL Stretch</span>
+      <span class="qtitle">Find missing frequencies from a given mean</span>
+    </div>
+    <div class="qbody">
+      <p>A class of 25 students sat a test (out of 10). The estimated mean is <strong>5.4</strong>. Find <span class="math">x</span> and <span class="math">y</span>.</p>
+      <table class="gtable">
+        <tr><th>Mark</th><td>0–2</td><td>2–4</td><td>4–6</td><td>6–8</td><td>8–10</td></tr>
+        <tr><th><span class="math">f</span></th><td>2</td><td>5</td><td><span class="math">x</span></td><td><span class="math">y</span></td><td>4</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Step 1 — Equation from total: <span class="math">x + y = ?</span></div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="14" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — Equation from mean: <span class="math">5x + 7y = ?</span></div>
+        <p>Total <span class="math">Σfx = 5.4 × 25 = 135</span>. Subtract the known contributions (using midpoints 1, 3, 9).</p>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="82" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Known: <span class="math">1(2) + 3(5) + 9(4) = 53</span>. So <span class="math">5x + 7y = 135 − 53 = 82</span>.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Solve simultaneously</div>
+        <div class="input-row"><span class="lbl"><span class="math">x</span> =</span>
+          <input type="number" class="ans-input" data-answer="8" data-tol="0"/><span class="feedback"></span></div>
+        <div class="input-row"><span class="lbl"><span class="math">y</span> =</span>
+          <input type="number" class="ans-input" data-answer="6" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">y = 14 − x</span>. Sub: <span class="math">5x + 7(14−x) = 82 ⇒ −2x = −16 ⇒ x = 8, y = 6</span>.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 7. MODE & MEDIAN CLASS ====================== -->
+  <section class="topic" id="modemed">
+  <h2>7 &middot; Modal Class &amp; Median Class</h2>
+  <p class="intro">For grouped data, the answer is always an interval — never a single number.</p>
+
+  <div class="tcard">
+    <h3>Modal class</h3>
+    <p>The interval with the <strong>highest frequency</strong>.</p>
+    <ul>
+      <li><strong>Bimodal:</strong> if two intervals tie, both are modal classes.</li>
+      <li>Answer is an interval (e.g. "60–90"), never the midpoint.</li>
+    </ul>
+  </div>
+
+  <div class="tcard">
+    <h3>Median class — three steps</h3>
+    <ol>
+      <li>Find <span class="math">N = Σf</span>.</li>
+      <li>Median position:
+        <ul>
+          <li><span class="math">N</span> odd: <span class="math">(N + 1)/2</span>-th value.</li>
+          <li><span class="math">N</span> even: between the <span class="math">N/2</span>-th and <span class="math">(N/2 + 1)</span>-th values.</li>
+        </ul>
+      </li>
+      <li>Build cumulative frequencies; first interval whose cumulative ≥ median position contains the median.</li>
+    </ol>
+  </div>
+
+  <div class="qcard interactive" data-qid="7-1">
+    <div class="qhead">
+      <span class="qtag interactive">Build it</span>
+      <span class="qtitle">Homework time — find the median class</span>
+    </div>
+    <div class="qbody">
+      <table class="gtable">
+        <tr><th>Minutes</th><td>0–30</td><td>30–60</td><td>60–90</td><td>90–120</td><td>120–150</td></tr>
+        <tr><th><span class="math">f</span></th><td>1</td><td>2</td><td>10</td><td>7</td><td>5</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">Step 1 — <span class="math">N</span> and median position</div>
+        <div class="input-row"><span class="lbl"><span class="math">N</span> =</span>
+          <input type="number" class="ans-input" data-answer="25" data-tol="0"/><span class="feedback"></span></div>
+        <div class="input-row"><span class="lbl">Position =</span>
+          <input type="number" class="ans-input" data-answer="13" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 2 — Cumulative frequencies</div>
+        <table class="gtable">
+          <tr><th>Class</th><th><span class="math">f</span></th><th>Cumulative</th></tr>
+          <tr><td class="label">0–30</td><td>1</td>
+              <td><input type="number" class="ans-input" data-answer="1" data-tol="0"/></td></tr>
+          <tr><td class="label">30–60</td><td>2</td>
+              <td><input type="number" class="ans-input" data-answer="3" data-tol="0"/></td></tr>
+          <tr><td class="label">60–90</td><td>10</td>
+              <td><input type="number" class="ans-input" data-answer="13" data-tol="0"/></td></tr>
+          <tr><td class="label">90–120</td><td>7</td>
+              <td><input type="number" class="ans-input" data-answer="20" data-tol="0"/></td></tr>
+          <tr><td class="label">120–150</td><td>5</td>
+              <td><input type="number" class="ans-input" data-answer="25" data-tol="0"/></td></tr>
+        </table>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 3 — Median class</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="60-90"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">Step 4 — Modal class</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="60-90"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="7-2">
+    <div class="qhead">
+      <span class="qtag interactive">Practice</span>
+      <span class="qtitle">HSE exercise survey — 1,000 people</span>
+    </div>
+    <div class="qbody">
+      <p>Minutes spent exercising per day:</p>
+      <table class="gtable">
+        <tr><th>Time</th><td>0–30</td><td>30–60</td><td>60–90</td><td>90–120</td><td>120–150</td><td>150–180</td></tr>
+        <tr><th><span class="math">f</span></th><td>100</td><td>170</td><td>500</td><td>110</td><td>85</td><td>35</td></tr>
+      </table>
+      <div class="step">
+        <div class="step-label">Q7.2a — Modal class</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="60-90"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">Q7.2b — Median class</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="60-90"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">N = 1000</span>. Median between 500th and 501st. Cumulative: 100, 270, 770. Both fall in 60–90.</div>
+      </div>
+      <div class="step locked">
+        <div class="step-label">Q7.2c — Sample bias check</div>
+        <p>The survey was conducted using a list of all members of fitness clubs in Dublin. Is the sample biased?</p>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Yes — fitness-club members exercise more than the average person, so the results overestimate exercise time</button>
+          <button class="mc-option" data-correct="false">No — 1,000 people is a large enough sample</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 8. WHICH AVERAGE ====================== -->
+  <section class="topic" id="choose">
+  <h2>8 &middot; Which Average to Use?</h2>
+  <p class="intro">Mean, median, or mode — the choice depends on the data and the question.</p>
+
+  <div class="tcard">
+    <h3>The decision table</h3>
+    <div class="compare-table">
+      <div class="ct-head">Average</div><div class="ct-head">Use when</div><div class="ct-head">Watch out</div>
+
+      <div class="ct-row-head">Mode</div>
+      <div>Categorical data (favourite sport, eye colour). Also OK for numerical.</div>
+      <div>May not exist; may be far from the middle; the most-frequent value can be at one extreme.</div>
+
+      <div class="ct-row-head">Median</div>
+      <div>Numerical data with outliers or skewed distribution. Ordered categorical data too.</div>
+      <div>Doesn't use every data point — ignores information about spread.</div>
+
+      <div class="ct-row-head">Mean</div>
+      <div>Numerical data with no outliers, roughly symmetric. Uses every value.</div>
+      <div><strong>Affected by outliers</strong> — one extreme value can drag it wildly.</div>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <h3>Worked example — Paris 2024 men's 110 m hurdles, Round 1 Heat 2</h3>
+    <p>Eight finishing times (seconds): 13.31, 13.35, 13.41, 13.47, 13.58, 13.63, 13.88, <strong>18.27</strong> (Crittenden caught a hurdle).</p>
+    <ul>
+      <li><strong>Mean</strong> = <span class="math">112.90 ÷ 8 = 14.11</span> s</li>
+      <li><strong>Median</strong> = <span class="math">(13.47 + 13.58) ÷ 2 = 13.53</span> s</li>
+      <li>Outlier = 18.27 s</li>
+    </ul>
+    <p><strong>Most typical:</strong> the <strong>median</strong>. Seven of the eight runners finished below the mean — a red flag that 18.27 has skewed it.</p>
+  </div>
+
+  <div class="qcard interactive" data-qid="8-1">
+    <div class="qhead">
+      <span class="qtag interactive">Pick the right one</span>
+      <span class="qtitle">Five scenarios</span>
+    </div>
+    <div class="qbody">
+
+      <div class="step">
+        <div class="step-label">Q8.1a — Most popular mode of transport to school</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Mean</button>
+          <button class="mc-option" data-correct="false">Median</button>
+          <button class="mc-option" data-correct="true">Mode</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q8.1b — Wages of 100 workers: 90 earn €30–€40k, 5 earn €60–€80k, 5 earn over €600k</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Mean</button>
+          <button class="mc-option" data-correct="true">Median</button>
+          <button class="mc-option" data-correct="false">Mode</button>
+        </div>
+        <div class="mc-feedback">The 5 very-high earners pull the mean up. Median better represents a typical worker.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q8.1c — Heights of students in a class (no outliers)</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Mean</button>
+          <button class="mc-option" data-correct="false">Median</button>
+          <button class="mc-option" data-correct="false">Mode</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q8.1d — Old Faithful eruption gaps: 98, 92, 95, 87, 96, 90, <strong>65</strong>, 92, 95, 93, 98, 94. To advertise a "typical wait."</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Mean</button>
+          <button class="mc-option" data-correct="true">Median</button>
+          <button class="mc-option" data-correct="false">Mode</button>
+        </div>
+        <div class="mc-feedback">The 65 is an outlier — the median is closer to the typical wait time.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q8.1e — Lead levels after a fire (μg/m³): 5.40, 1.10, 0.42, 0.73, 0.48, 1.10</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Mean — uses all the data</button>
+          <button class="mc-option" data-correct="true">Median — the 5.40 was the day of the fire and is an outlier</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="8-3">
+    <div class="qhead">
+      <span class="qtag interactive">Logical inference</span>
+      <span class="qtitle">John's heights claim</span>
+    </div>
+    <div class="qbody">
+      <p>John measured 8 students' heights (cm): 141, 165, 167, 168, 169, 170, 172, 172. Then he claims:
+      "Most teachers in my school have height &gt; 175 cm." Which statement <em>must</em> be true if he's right?</p>
+      <div class="step">
+        <div class="step-label">Q8.3</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">The mean teacher height &gt; 175 cm</button>
+          <button class="mc-option" data-correct="true">The median teacher height &gt; 175 cm</button>
+          <button class="mc-option" data-correct="false">The modal teacher height &gt; 175 cm</button>
+        </div>
+        <div class="mc-feedback">"Most" means more than half — exactly the guarantee from "median &gt; 175". Mean and mode could be on either side.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 9. MISUSES ====================== -->
+  <section class="topic" id="misuses">
+  <h2>9 &middot; Misconceptions &amp; Misuses of Statistics</h2>
+  <p class="intro">Recognising — and explaining — how numbers mislead.</p>
+
+  <div class="tcard">
+    <h3>The six common traps</h3>
+    <ol>
+      <li><strong>Arithmetic errors / omissions</strong> — do percentages add to 100? Does the total match?</li>
+      <li><strong>Sample size too small</strong> — "4 out of 5 cat owners" out of how many? If just 10, it's meaningless.</li>
+      <li><strong>Misleading comparisons</strong> — "twice as many unemployed as in the 1980s" ignores the larger workforce now. Always check the denominator.</li>
+      <li><strong>Source bias</strong> — surveys funded by the company that benefits from a particular result.</li>
+      <li><strong>Non-representative sample</strong> — measuring only boys to study "16-year-olds." Or fitness-club members to study "all adults."</li>
+      <li><strong>Response bias</strong> — only people motivated to respond do. Talk-show call-in surveys, voluntary online polls.</li>
+    </ol>
+    <p><strong>Also:</strong> misleading graphs (truncated y-axis exaggerates differences, unequal class widths, 3D effects, distorted bars).</p>
+  </div>
+
+  <div class="qcard interactive" data-qid="9-1">
+    <div class="qhead">
+      <span class="qtag interactive">Diagnose</span>
+      <span class="qtitle">Spot the trap</span>
+    </div>
+    <div class="qbody">
+
+      <div class="step">
+        <div class="step-label">Q9.1a — "90% of dentists recommend Whitegate toothpaste." The ad is funded by Whitegate.</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Sample too small</button>
+          <button class="mc-option" data-correct="true">Biased source</button>
+          <button class="mc-option" data-correct="false">Misleading graph</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q9.1b — Radio show asks listeners to call about state support for home workers; 87% say yes.</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Arithmetic error</button>
+          <button class="mc-option" data-correct="true">Response bias (self-selecting sample)</button>
+          <button class="mc-option" data-correct="false">Misleading comparison</button>
+        </div>
+        <div class="mc-feedback">Only motivated callers respond — they're not representative.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q9.1c — Studying teenage basketball players: "basketball makes you taller."</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Misleading graph</button>
+          <button class="mc-option" data-correct="true">Confounded cause — tall people are more likely to play; cause and effect are reversed</button>
+          <button class="mc-option" data-correct="false">Sample too small</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q9.1d — Premier League points chart with y-axis starting at 65 (not 0).</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Wrong type of chart</button>
+          <button class="mc-option" data-correct="true">Truncated y-axis exaggerates the gaps between teams</button>
+          <button class="mc-option" data-correct="false">Teams aren't labelled</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q9.1e — "Most students improved: the mean rose from 62% to 66%."</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">No misuse — this is correct</button>
+          <button class="mc-option" data-correct="true">The mean can rise even if most students did worse — one big jump can pull it up</button>
+          <button class="mc-option" data-correct="false">Sample too small</button>
+        </div>
+        <div class="mc-feedback">"Most improved" needs a count of who went up vs down, not the mean.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-label">Q9.1f — Chloe surveys only Second Years to study "students at the school."</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Source bias</button>
+          <button class="mc-option" data-correct="true">Non-representative sample — excludes other year groups</button>
+          <button class="mc-option" data-correct="false">Response bias</button>
+        </div>
+        <div class="mc-feedback">A representative sample would draw from all years.</div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- ====================== 10. PRACTICE ====================== -->
+  <section class="topic" id="practice">
+  <h2>10 &middot; Mixed Practice</h2>
+  <p class="intro">Exam-style multi-part questions spanning all topics.</p>
+
+  <div class="qcard interactive" data-qid="10-1">
+    <div class="qhead">
+      <span class="qtag">Exam · §1–3</span>
+      <span class="qtitle">Aoife's favourite-subject survey</span>
+    </div>
+    <div class="qbody">
+      <p>Aoife asked her class their favourite subject. Tally results: Maths 10, English 8, Irish 6, Science 7.</p>
+      <div class="step">
+        <div class="step-label">(a) Type of data</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="true">Categorical</button>
+          <button class="mc-option" data-correct="false">Discrete numerical</button>
+          <button class="mc-option" data-correct="false">Continuous numerical</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(b) % who chose Irish (nearest whole %)</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="19" data-tol="0"/><span class="lbl">%</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Total = 31. <span class="math">6/31 × 100 ≈ 19.35% ≈ 19%</span>.</div>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(c) Most popular subject</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="maths"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(d) Can Aoife conclude Maths is most popular in the school?</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Yes — she has clear data</button>
+          <button class="mc-option" data-correct="true">No — her sample is just one class; not representative of the whole school</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="10-2">
+    <div class="qhead">
+      <span class="qtag">Exam · §3 Pie chart</span>
+      <span class="qtitle">Paul's reading habits</span>
+    </div>
+    <div class="qbody">
+      <p>Paul asked all students in his school how often they read. He drew a pie chart. Partial data:</p>
+      <table class="gtable">
+        <tr><th>Category</th><th>Very often</th><th>Fairly often</th><th>Not very often</th><th>Rarely</th></tr>
+        <tr><th>Students</th><td>?</td><td>288</td><td>488</td><td>?</td></tr>
+        <tr><th>Angle</th><td>36°</td><td>?</td><td>122°</td><td>?</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">(a) Angle for "Fairly often" (288 students)</div>
+        <p>First find the total. From "Not very often": 488 students = 122°. So 1 student = <span class="math">122 ÷ 488 = 0.25°</span>, total students = <span class="math">360 ÷ 0.25 = 1440</span>. Now compute 288's angle.</p>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="72" data-tol="0"/><span class="lbl">°</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(b) Total students in Paul's school</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="1440" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(c) Students who chose "Very often" (36°)</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="144" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">36/360 × 1440 = 144</span>.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(d) % who Rarely read</div>
+        <p>Find "Rarely" students first: <span class="math">1440 − 144 − 288 − 488 = 520</span>. Then % to 1 d.p.</p>
+        <div class="input-row"><input type="number" step="0.1" class="ans-input" data-answer="36.1" data-tol="0.1"/><span class="lbl">%</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="10-3">
+    <div class="qhead">
+      <span class="qtag">Exam · §5–7</span>
+      <span class="qtitle">Exercise time — 1,000 people (HSE)</span>
+    </div>
+    <div class="qbody">
+      <table class="gtable">
+        <tr><th>Time (min)</th><td>0–30</td><td>30–60</td><td>60–90</td><td>90–120</td><td>120–150</td><td>150–180</td></tr>
+        <tr><th><span class="math">f</span></th><td>100</td><td>170</td><td>500</td><td>110</td><td>85</td><td>35</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">(a) Estimated mean (1 d.p.)</div>
+        <div class="input-row"><span class="lbl"><span class="math">x̄</span> =</span>
+          <input type="number" step="0.1" class="ans-input" data-answer="75.5" data-tol="0.5"/>
+          <span class="lbl">min</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">MIVs: 15, 45, 75, 105, 135, 165. <span class="math">Σfx = 15(100) + 45(170) + 75(500) + 105(110) + 135(85) + 165(35) = 1500 + 7650 + 37500 + 11550 + 11475 + 5775 = 75450</span>. Mean <span class="math">= 75450 ÷ 1000 = 75.45 ≈ 75.5</span>.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(b) Median class</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="60-90"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(c) Why the sample (fitness-club members) is biased</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Sample size too small</button>
+          <button class="mc-option" data-correct="true">Non-representative — fitness-club members exercise more than average, inflating the result</button>
+          <button class="mc-option" data-correct="false">Misleading graph</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="10-4">
+    <div class="qhead">
+      <span class="qtag">Exam · §4 Stem-leaf</span>
+      <span class="qtitle">Cafeteria visit times</span>
+    </div>
+    <div class="qbody">
+      <p>Key: 3|2 = 32 minutes.</p>
+      <table class="sl">
+        <tr><th>Stem</th><th colspan="10" style="text-align:left">Leaf</th></tr>
+        <tr><td class="stem">0</td><td class="leaves" colspan="10">4 5 5 6 7 8 8 9</td></tr>
+        <tr><td class="stem">1</td><td class="leaves" colspan="10">3 3 4 5 5 5 6 6 8 8</td></tr>
+        <tr><td class="stem">2</td><td class="leaves" colspan="10">1 1 2 2 3 3 7 8 9</td></tr>
+        <tr><td class="stem">3</td><td class="leaves" colspan="10">2 2 2 3 4 4 4</td></tr>
+        <tr><td class="stem">4</td><td class="leaves" colspan="10">1 2 2</td></tr>
+        <tr><td class="stem">5</td><td class="leaves" colspan="10">2</td></tr>
+        <tr><td class="stem">6</td><td class="leaves" colspan="10">3 3</td></tr>
+      </table>
+
+      <div class="step">
+        <div class="step-label">(a) Total customers</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="40" data-tol="0"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Count leaves: 8 + 10 + 9 + 7 + 3 + 1 + 2 = 40.</div>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(b) Fraction who spent less than 20 minutes (in lowest terms)</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="9/20"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content">Under 20 = stem 0 (8) + stem 1 (10) = 18. <span class="math">18/40 = 9/20</span>.</div>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(c) Maximum time spent</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="63" data-tol="0"/><span class="lbl">min</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(d) Range</div>
+        <div class="input-row"><input type="number" class="ans-input" data-answer="59" data-tol="0"/><span class="lbl">min</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="10-5">
+    <div class="qhead">
+      <span class="qtag">Exam · §6, 8</span>
+      <span class="qtitle">Paris 2024 — 110 m hurdles</span>
+    </div>
+    <div class="qbody">
+      <p>Times (s): 13.31, 13.35, 13.41, 13.47, 13.58, 13.63, 13.88, 18.27.</p>
+      <div class="step">
+        <div class="step-label">(a) Mean (2 d.p.)</div>
+        <div class="input-row"><input type="number" step="0.01" class="ans-input" data-answer="14.11" data-tol="0.01"/><span class="lbl">s</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(b) Median (2 d.p.)</div>
+        <div class="input-row"><input type="number" step="0.01" class="ans-input" data-answer="13.53" data-tol="0.01"/><span class="lbl">s</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(c) The outlier</div>
+        <div class="input-row"><input type="number" step="0.01" class="ans-input" data-answer="18.27" data-tol="0.01"/><span class="lbl">s</span><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+      <div class="step locked">
+        <div class="step-label">(d) Most typical?</div>
+        <div class="mc-group">
+          <button class="mc-option" data-correct="false">Mean — uses all values</button>
+          <button class="mc-option" data-correct="true">Median — 7 of 8 finishers were below the mean (a sign the mean has been dragged up)</button>
+        </div>
+        <div class="mc-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qcard interactive" data-qid="10-6">
+    <div class="qhead">
+      <span class="qtag hl">HL · §6</span>
+      <span class="qtitle">WhatsApp survey — 25 students (probability)</span>
+    </div>
+    <div class="qbody">
+      <table class="gtable">
+        <tr><th>Messages</th><td>0–30</td><td>30–50</td><td>50–70</td><td>70–100</td><td>100–160</td></tr>
+        <tr><th>Students</th><td>1</td><td>2</td><td>10</td><td>7</td><td>5</td></tr>
+      </table>
+      <p>Note: 30–50 means at least 30 but less than 50.</p>
+
+      <div class="step">
+        <div class="step-label">(a) Estimated mean (1 d.p.)</div>
+        <p>Mids: 15, 40, 60, 85, 130.</p>
+        <div class="input-row"><span class="lbl"><span class="math">x̄</span> =</span>
+          <input type="number" step="0.1" class="ans-input" data-answer="77.6" data-tol="0.5"/>
+          <span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+        <button class="hint-btn">Hint</button>
+        <div class="hint-content"><span class="math">Σfx = 15 + 80 + 600 + 595 + 650 = 1940</span>. <span class="math">x̄ = 1940/25 = 77.6</span>.</div>
+      </div>
+
+      <div class="step locked">
+        <div class="step-label">(b) P(student sent ≥ 50) as fraction in lowest terms</div>
+        <div class="input-row"><input type="text" class="ans-input wide" data-type="text" data-answer="22/25"/><span class="feedback"></span></div>
+        <button class="check-btn">Check</button>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+  <footer>
+    <p>Year 3 JC HL Mathematics — Statistics Mastery. Covers <em>everything</em> on the JC HL statistics curriculum:
+    data types &amp; samples · collection methods · bar/pie/line plots · stem-and-leaf (incl. back-to-back HL) ·
+    grouped frequency &amp; histograms · estimated mean · modal &amp; median classes · choosing the right average · misuses.</p>
+  </footer>
+
+</main>
+
+<script>
+  // ── NAV HIGHLIGHT ─────────────────────────────────────────────────────────
+  const sections = document.querySelectorAll('section.topic');
+  const navlinks = document.querySelectorAll('.navlink');
+  function updateActive(){
+    let current = '';
+    sections.forEach(s => { if(window.scrollY + 120 >= s.offsetTop) current = s.id; });
+    navlinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', updateActive);
+  window.addEventListener('load', updateActive);
+
+  // ── ANSWER CHECKING ───────────────────────────────────────────────────────
+  const STORAGE_KEY = 'stats-mastery-v1';
+  function loadData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){return{};}}
+  function saveData(d){localStorage.setItem(STORAGE_KEY, JSON.stringify(d));}
+
+  function normalizeText(s){return s.toLowerCase().trim().replace(/[\s–—-]+/g, '-').replace(/^-|-$/g,'').replace(/\s+/g,' ');}
+
+  function checkInput(input){
+    const val = input.value.trim();
+    if(val === '') return null;
+    const type = input.dataset.type || 'numeric';
+    let correct = false;
+    if(type === 'numeric'){
+      const expected = parseFloat(input.dataset.answer);
+      const tol = parseFloat(input.dataset.tol || '0.01');
+      const v = parseFloat(val);
+      correct = !isNaN(v) && Math.abs(v - expected) <= tol;
+    } else {
+      const answers = (input.dataset.answer || '').split('|').map(a => normalizeText(a));
+      const normalized = normalizeText(val);
+      correct = answers.includes(normalized);
+    }
+    input.classList.remove('correct', 'wrong');
+    input.classList.add(correct ? 'correct' : 'wrong');
+    let fb = input.parentElement.querySelector('.feedback');
+    if(!fb){
+      const row = input.closest('.input-row, td');
+      if(row) fb = row.querySelector('.feedback');
+    }
+    if(fb){
+      fb.classList.remove('correct', 'wrong');
+      fb.classList.add(correct ? 'correct' : 'wrong');
+      fb.textContent = correct ? '✓' : '✗';
+    }
+    return correct;
+  }
+
+  function unlockNext(step){
+    let next = step.nextElementSibling;
+    while(next && !next.classList.contains('step')) next = next.nextElementSibling;
+    if(next && next.classList.contains('locked')) next.classList.remove('locked');
+  }
+
+  function saveStepDone(card, step){
+    const qid = card.dataset.qid;
+    if(!qid) return;
+    const data = loadData();
+    if(!data[qid]) data[qid] = {steps:{}};
+    const idx = Array.from(card.querySelectorAll('.step')).indexOf(step);
+    data[qid].steps[idx] = true;
+    saveData(data);
+    refreshOverall();
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target.matches('.check-btn')){
+      const step = e.target.closest('.step');
+      if(!step) return;
+      const inputs = step.querySelectorAll('.ans-input');
+      if(inputs.length === 0) return;
+      let allCorrect = true;
+      inputs.forEach(input => { if(checkInput(input) !== true) allCorrect = false; });
+      if(allCorrect){
+        step.classList.add('completed');
+        e.target.classList.add('done');
+        e.target.textContent = 'Step complete';
+        unlockNext(step);
+        const card = step.closest('.qcard');
+        if(card) saveStepDone(card, step);
+      }
+    }
+    if(e.target.matches('.mc-option')){
+      const group = e.target.closest('.mc-group');
+      if(!group || group.classList.contains('answered')) return;
+      group.classList.add('answered');
+      const correct = e.target.dataset.correct === 'true';
+      group.querySelectorAll('.mc-option').forEach(b => b.classList.add('disabled'));
+      e.target.classList.add(correct ? 'correct' : 'wrong');
+      if(!correct){
+        const c = group.querySelector('.mc-option[data-correct="true"]');
+        if(c) c.classList.add('correct');
+      }
+      const fb = group.parentElement.querySelector('.mc-feedback');
+      if(fb){
+        const existing = fb.textContent || '';
+        fb.textContent = (correct ? '✓ Correct! ' : '✗ Not quite. ') + existing;
+        fb.classList.add(correct ? 'correct' : 'wrong');
+      }
+      if(correct){
+        const step = group.closest('.step');
+        if(step){
+          step.classList.add('completed');
+          unlockNext(step);
+          const card = step.closest('.qcard');
+          if(card) saveStepDone(card, step);
+        }
+      }
+    }
+    if(e.target.matches('.hint-btn')){
+      const next = e.target.nextElementSibling;
+      if(next && next.classList.contains('hint-content')){
+        next.classList.toggle('show');
+        e.target.textContent = next.classList.contains('show') ? 'Hide hint' : 'Hint';
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.matches('.ans-input')){
+      e.preventDefault();
+      const step = e.target.closest('.step');
+      if(step){
+        const btn = step.querySelector('.check-btn');
+        if(btn) btn.click(); else checkInput(e.target);
+      } else checkInput(e.target);
+    }
+  });
+
+  function countAllSteps(){return document.querySelectorAll('.qcard .step').length;}
+  function refreshOverall(){
+    const data = loadData();
+    let done = 0;
+    document.querySelectorAll('.qcard').forEach(card => {
+      const qid = card.dataset.qid;
+      if(qid && data[qid] && data[qid].steps){
+        done += Object.keys(data[qid].steps).filter(k => data[qid].steps[k]).length;
+      }
+    });
+    const total = countAllSteps();
+    document.getElementById('op-done').textContent = done;
+    document.getElementById('op-total').textContent = total;
+    document.getElementById('op-pct').textContent = (total ? Math.round(done/total*100) : 0) + '%';
+  }
+
+  function restoreProgress(){
+    const data = loadData();
+    document.querySelectorAll('.qcard').forEach(card => {
+      const qid = card.dataset.qid;
+      if(!qid || !data[qid] || !data[qid].steps) return;
+      const steps = Array.from(card.querySelectorAll('.step'));
+      steps.forEach((step, idx) => {
+        if(data[qid].steps[idx]){
+          step.classList.add('completed');
+          step.classList.remove('locked');
+          if(idx + 1 < steps.length) steps[idx+1].classList.remove('locked');
+          const btn = step.querySelector('.check-btn');
+          if(btn){ btn.classList.add('done'); btn.textContent = 'Step complete'; }
+          step.querySelectorAll('.ans-input').forEach(inp => {
+            inp.classList.add('correct');
+            inp.value = (inp.dataset.answer || '').split('|')[0];
+          });
+        }
+      });
+    });
+    refreshOverall();
+  }
+  window.addEventListener('load', restoreProgress);
+
+  document.getElementById('btn-export').addEventListener('click', function(){
+    const data = loadData();
+    const cards = document.querySelectorAll('.qcard');
+    const lines = [];
+    let totalDone = 0, totalSteps = 0;
+    cards.forEach(card => {
+      const qid = card.dataset.qid || '?';
+      const title = (card.querySelector('.qtitle')||{}).textContent || '';
+      const steps = card.querySelectorAll('.step');
+      totalSteps += steps.length;
+      let done = 0;
+      if(data[qid] && data[qid].steps){
+        done = Object.keys(data[qid].steps).filter(k => data[qid].steps[k]).length;
+      }
+      totalDone += done;
+      lines.push(qid.padEnd(8) + (done + '/' + steps.length).padEnd(8) + title.trim());
+    });
+    const date = new Date().toLocaleDateString('en-IE', {day:'2-digit', month:'short', year:'numeric'});
+    const summary =
+      'Statistics Mastery — Progress Report (' + date + ')\n' +
+      '='.repeat(58) + '\n' +
+      'Overall: ' + totalDone + ' / ' + totalSteps + ' steps' +
+      '  (' + (totalSteps ? Math.round(totalDone/totalSteps*100) : 0) + '%)\n' +
+      '='.repeat(58) + '\n\n' + lines.join('\n');
+    const blob = new Blob([summary], {type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stats-progress-' + new Date().toISOString().slice(0,10) + '.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('btn-reset-all').addEventListener('click', function(){
+    if(!confirm('Reset all progress? This cannot be undone.')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  });
+</script>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                 
